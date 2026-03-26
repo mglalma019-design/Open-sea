@@ -1,0 +1,227 @@
+-- // open sea for brainrots | by botak hubs \\ --
+
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+	Name = "open sea for brainrots",
+	LoadingTitle = "botak hubs",
+	LoadingSubtitle = "by botak hubs",
+	ConfigurationSaving = {
+		Enabled = false,
+		FolderName = nil,
+		FileName = "BotakHubs"
+	},
+	Discord = {
+		Enabled = false,
+		Invite = "noinvitelink",
+		RememberJoins = true
+	},
+	KeySystem = false
+})
+
+-- // TABS \\ --
+local MainTab = Window:CreateTab("Main Features", 4483345998)
+local BaseTab = Window:CreateTab("lucky blox ( you need open sea )", 4483345998)
+local PlayerTab = Window:CreateTab("Player", 4483345998)
+
+-- // MAIN TAB: BUTTONS & TOGGLES \\ --
+
+MainTab:CreateButton({
+	Name = "Sell All",
+	Callback = function()
+		pcall(function()
+			game:GetService("ReplicatedStorage"):WaitForChild("Packages"):WaitForChild("_Index"):WaitForChild("sleitnick_knit@1.7.0"):WaitForChild("knit"):WaitForChild("Services"):WaitForChild("InventoryService"):WaitForChild("RF"):WaitForChild("SellAllBrainrots"):InvokeServer()
+		end)
+	end    
+})
+
+MainTab:CreateButton({
+	Name = "Carry",
+	Callback = function()
+		pcall(function()
+			game:GetService("ReplicatedStorage"):WaitForChild("Packages"):WaitForChild("_Index"):WaitForChild("sleitnick_knit@1.7.0"):WaitForChild("knit"):WaitForChild("Services"):WaitForChild("UpgradesService"):WaitForChild("RF"):WaitForChild("Upgrade"):InvokeServer("Carry", 1)
+		end)
+	end    
+})
+
+MainTab:CreateButton({
+	Name = "Speed Up Upgrade",
+	Callback = function()
+		pcall(function()
+			game:GetService("ReplicatedStorage"):WaitForChild("Packages"):WaitForChild("_Index"):WaitForChild("sleitnick_knit@1.7.0"):WaitForChild("knit"):WaitForChild("Services"):WaitForChild("UpgradesService"):WaitForChild("RF"):WaitForChild("Upgrade"):InvokeServer("MovementSpeed", 1)
+		end)
+	end    
+})
+
+MainTab:CreateButton({
+	Name = "Instant (Teleport)",
+	Callback = function()
+		game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(648.006653, 64.9518585, 325.092834, 0, 0, -1, 0, 1, 0, 1, 0, 0)
+	end    
+})
+
+getgenv().PauseWaveLoop = false
+MainTab:CreateToggle({
+	Name = "Pause Wave",
+	CurrentValue = false,
+	Flag = "PauseWaveToggle", 
+	Callback = function(Value)
+		getgenv().PauseWaveLoop = Value
+		while getgenv().PauseWaveLoop do
+			task.wait(0.5)
+			pcall(function()
+				game:GetService("ReplicatedStorage"):WaitForChild("Packages"):WaitForChild("_Index"):WaitForChild("sleitnick_knit@1.7.0"):WaitForChild("knit"):WaitForChild("Services"):WaitForChild("WaveService"):WaitForChild("RF"):WaitForChild("PauseWave"):InvokeServer()
+			end)
+		end
+	end    
+})
+
+getgenv().AutoUprageBase = false
+MainTab:CreateToggle({
+	Name = "Upgrade Base (Auto)",
+	CurrentValue = false,
+	Flag = "AutoUpgradeBaseToggle",
+	Callback = function(Value)
+		getgenv().AutoUprageBase = Value
+		while getgenv().AutoUprageBase do
+			task.wait(0.1)
+			pcall(function()
+				game:GetService("ReplicatedStorage"):WaitForChild("Packages"):WaitForChild("_Index"):WaitForChild("sleitnick_knit@1.7.0"):WaitForChild("knit"):WaitForChild("Services"):WaitForChild("ContainerService"):WaitForChild("RF"):WaitForChild("BuyContainer"):InvokeServer()
+			end)
+		end
+	end    
+})
+
+getgenv().AutoUpBrainrot = false
+MainTab:CreateToggle({
+	Name = "Up Brainrot (Auto)",
+	CurrentValue = false,
+	Flag = "AutoUpBrainrotToggle",
+	Callback = function(Value)
+		getgenv().AutoUpBrainrot = Value
+		while getgenv().AutoUpBrainrot do
+			task.wait(0.5)
+			pcall(function()
+				for i = 1, 100 do
+					game:GetService("ReplicatedStorage"):WaitForChild("Packages"):WaitForChild("_Index"):WaitForChild("sleitnick_knit@1.7.0"):WaitForChild("knit"):WaitForChild("Services"):WaitForChild("ContainerService"):WaitForChild("RF"):WaitForChild("UpgradeBrainrot"):InvokeServer(tostring(i))
+				end
+			end)
+		end
+	end    
+})
+
+getgenv().AutoClaimZeus = false
+MainTab:CreateToggle({
+	Name = "Auto Claim Zeus Quest",
+	CurrentValue = false,
+	Flag = "AutoClaimZeusToggle",
+	Callback = function(Value)
+		getgenv().AutoClaimZeus = Value
+		while getgenv().AutoClaimZeus do
+			task.wait(1)
+			pcall(function()
+				for i = 1, 100 do
+					game:GetService("ReplicatedStorage"):WaitForChild("Packages"):WaitForChild("_Index"):WaitForChild("sleitnick_knit@1.7.0"):WaitForChild("knit"):WaitForChild("Services"):WaitForChild("QuestService"):WaitForChild("RF"):WaitForChild("ClaimReward"):InvokeServer(i)
+				end
+			end)
+		end
+	end    
+})
+
+getgenv().AutoRebirth = false
+MainTab:CreateToggle({
+	Name = "Rebirth (Auto)",
+	CurrentValue = false,
+	Flag = "AutoRebirthToggle",
+	Callback = function(Value)
+		getgenv().AutoRebirth = Value
+		while getgenv().AutoRebirth do
+			task.wait(1)
+			pcall(function()
+				game:GetService("ReplicatedStorage"):WaitForChild("Packages"):WaitForChild("_Index"):WaitForChild("sleitnick_knit@1.7.0"):WaitForChild("knit"):WaitForChild("Services"):WaitForChild("RebirthService"):WaitForChild("RF"):WaitForChild("Rebirth"):InvokeServer()
+			end)
+		end
+	end    
+})
+
+-- // LUCKY BLOX BASE TAB \\ --
+
+BaseTab:CreateButton({ 
+	Name = "Base 1", 
+	Callback = function()
+		game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(758.859253, -38.3865738, 2179.88623, 0, 0, 1, 0, 1, 0, -1, 0, 0)
+	end
+})
+
+BaseTab:CreateButton({ 
+	Name = "Base 2", 
+	Callback = function()
+		game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(623.095337, -43.0361328, 2057.55664, -1, 0, 0, 0, 1, 0, 0, 0, -1)
+	end
+})
+
+BaseTab:CreateButton({ 
+	Name = "Base 3", 
+	Callback = function()
+		game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(496.842041, -43.0359421, 2179.94043, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+	end
+})
+
+BaseTab:CreateButton({ 
+	Name = "Base 4", 
+	Callback = function()
+		game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(359.155304, -43.0361328, 2080.95898, -1, 0, 0, 0, 1, 0, 0, 0, -1)
+	end
+})
+
+BaseTab:CreateButton({ 
+	Name = "Base 5", 
+	Callback = function()
+		game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(212.842041, -43.0359421, 2179.94043, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+	end
+})
+
+-- // PLAYER TAB \\ --
+
+getgenv().InstantInteract = false
+PlayerTab:CreateToggle({
+	Name = "Instant Interact",
+	CurrentValue = false,
+	Flag = "InstantInteractToggle",
+	Callback = function(Value)
+		getgenv().InstantInteract = Value
+		while getgenv().InstantInteract do
+			task.wait(1)
+			pcall(function()
+				for _, v in pairs(workspace:GetDescendants()) do
+					if v:IsA("ProximityPrompt") then
+						v.HoldDuration = 0
+					end
+				end
+			end)
+		end
+	end    
+})
+
+PlayerTab:CreateSlider({
+	Name = "Speed Slider",
+	Range = {1, 1000},
+	Increment = 1,
+	Suffix = "WalkSpeed",
+	CurrentValue = 16,
+	Flag = "SpeedSlider",
+	Callback = function(Value)
+		pcall(function()
+			game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = Value
+		end)
+	end    
+})
+
+PlayerTab:CreateButton({
+	Name = "Reset Speed",
+	Callback = function()
+		pcall(function()
+			game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = 16
+		end)
+	end    
+})
